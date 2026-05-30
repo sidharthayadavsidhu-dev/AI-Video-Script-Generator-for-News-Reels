@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telugu AI Video Script Generator — News Reels</title>
+  <link rel="stylesheet" href="src/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon">📡</span>
+          <div>
+            <h1>AI Video Script Generator</h1>
+            <p class="brand-sub">తెలుగు న్యూస్ రీల్స్ కోసం — Powered by Claude AI</p>
+          </div>
+        </div>
+        <div class="header-badges">
+          <span class="badge teal">తెలుగు NLP</span>
+          <span class="badge purple">LLM Powered</span>
+          <span class="badge amber">RAG-Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Input Panel -->
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <h2>📰 వార్తా వ్యాసం (News Article)</h2>
+          <button class="btn-ghost" id="load-example-btn">Load Example ↗</button>
+        </div>
+        <textarea
+          id="article-input"
+          placeholder="వార్తా వ్యాసం ఇక్కడ పేస్ట్ చేయండి...&#10;(Paste your news article here in Telugu or English)"
+        ></textarea>
+
+        <div class="controls-grid">
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="format">Format</label>
+            <select id="format">
+              <option value="reel">📱 Instagram Reel (30s)</option>
+              <option value="short">▶ YouTube Short (60s)</option>
+              <option value="explainer">📺 Explainer (90s)</option>
+              <option value="breaking">🔴 Breaking News</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="tone">Tone</label>
+            <select id="tone">
+              <option value="informative">Informative</option>
+              <option value="urgent">Urgent / Breaking</option>
+              <option value="conversational">Conversational</option>
+              <option value="formal">Formal</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="dialect">Region / Dialect</label>
+            <select id="dialect">
+              <option value="standard">Standard Telugu</option>
+              <option value="hyderabad">Hyderabad Telugu</option>
+              <option value="coastal">Coastal Andhra</option>
+              <option value="rayalaseema">Rayalaseema</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="api-key-row">
+          <label class="ctrl-label" for="api-key">Anthropic API Key</label>
+          <input type="password" id="api-key" placeholder="sk-ant-..." />
+          <span class="api-note">Stored only in your browser session. Never sent anywhere except Anthropic's API.</span>
+        </div>
+
+        <button class="btn-primary" id="generate-btn">
+          ✨ Generate Telugu Script
+        </button>
+        <div class="error-msg" id="error-msg"></div>
+        <div class="loading" id="loading">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span>స్క్రిప్ట్ రూపొందిస్తున్నాం...</span>
+        </div>
+      </section>
+
+      <!-- Output Panel -->
+      <section class="panel output-panel hidden" id="output-panel">
+        <div class="meta-row" id="meta-row"></div>
+        <div class="metrics-grid" id="metrics-grid"></div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="script">Telugu Script</button>
+          <button class="tab" data-tab="visuals">Visual Directions</button>
+          <button class="tab" data-tab="analysis">Content Analysis</button>
+        </div>
+
+        <div class="tab-content active" id="tab-script"></div>
+        <div class="tab-content" id="tab-visuals"></div>
+        <div class="tab-content" id="tab-analysis"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with Claude AI · Telugu News Script Generator · Open Source on <a href="https://github.com/sidharthayadavsidhu-dev/AI-Video-Script-Generator-for-News-Reels" target="_blank">GitHub</a></p>
+    </footer>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
